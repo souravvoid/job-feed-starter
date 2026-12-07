@@ -1,0 +1,19 @@
+[project]
+name = "job-feed"
+version = "0.1.0"
+description = "Fresher job feed search with a small read-only FastAPI API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
