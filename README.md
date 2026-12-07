@@ -42,7 +42,9 @@ uv run uvicorn jobfeed.api:app --host 127.0.0.1 --port 8000
 ```
 
 The app resolves `data/jobs.json` relative to the project, not the caller's
-working directory.
+working directory. The dataset is loaded on the first request and cached; set
+`JOBS_PATH` to use a different JSON file. The endpoint's 200 response is
+documented and validated with the `Job` Pydantic model.
 
 ### Example request
 
@@ -64,7 +66,8 @@ and `q` to 100; longer values return `422`.
 
 ## Limitations
 
-- Data is loaded once at startup; changes to `jobs.json` require a restart.
+- Data is loaded on the first request and cached; changes to `jobs.json`
+  require a restart. Set `JOBS_PATH` to point at another dataset.
 - `q` is a simple substring match on the title, with no ranking or fuzzy search.
 - There is no pagination, authentication, database, or write API.
 - This is a local practice project and is **not deployed**.

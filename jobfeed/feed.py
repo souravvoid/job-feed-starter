@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 
 CITY_ALIASES = {
     "bangalore": "Bengaluru",
@@ -79,13 +79,20 @@ def dedupe(jobs):
 
 
 def _posted_date(value):
-    """Parse an ISO date safely. Returns None for missing/malformed values."""
+    """Parse an ISO date/datetime safely. Returns None for malformed values."""
     if not isinstance(value, str):
         return None
+    text = value.strip()
     try:
-        return date.fromisoformat(value.strip()[:10])
+        return date.fromisoformat(text)
     except ValueError:
-        return None
+        try:
+            parsed = datetime.fromisoformat(text)
+        except ValueError:
+            return None
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone(timezone.utc)
+        return parsed.date()
 
 
 def _sort_key(job):
@@ -108,11 +115,12 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
             continue
         if fresher_only and not is_fresher(job):
             continue
-        if city_key and _key_part(normalize_city(job.get("city"))) != city_key:
+        job_city = normalize_city(job.get("city"))
+        if city_key and _key_part(job_city) != city_key:
             continue
         if role_key and role_key not in _key_part(job.get("title")):
             continue
-        matched.append(dict(job, city=normalize_city(job.get("city"))))
+        matched.append(dict(job, city=job_city))
 
     matched = dedupe(matched)
     matched.sort(key=_sort_key, reverse=True)

@@ -2,6 +2,7 @@
 __pycache__/
 .pytest_cache/
 .uv_cache/
+.claude/
 .env
 *.py[cod]
 .DS_Store

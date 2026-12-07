@@ -162,3 +162,29 @@ def test_fresher_filter_runs_before_dedupe_but_keeps_first_occurrence_otherwise(
                "experience": "Fresher", "posted_on": "2026-02-01"}
     assert ids(search([experienced, fresher])) == ["f"]
     assert ids(search([experienced, fresher], fresher_only=False)) == ["e"]
+
+
+def test_search_accepts_iso_datetime_and_rejects_trailing_garbage():
+    jobs = [
+        {"id": "dt", "title": "Dev", "company": "A", "city": "Pune",
+         "experience": "Fresher", "posted_on": "2026-01-02T10:30:00Z", "url": "u1"},
+        {"id": "bad", "title": "Dev", "company": "B", "city": "Pune",
+         "experience": "Fresher", "posted_on": "2026-01-03garbage", "url": "u2"},
+    ]
+    assert ids(search(jobs)) == ["dt", "bad"]
+
+
+def test_search_normalizes_timezone_offsets_by_utc_date():
+    jobs = [
+        {"id": "early", "title": "Dev", "company": "A", "city": "Pune",
+         "experience": "Fresher", "posted_on": "2026-01-03T01:00:00+05:00", "url": "u1"},
+        {"id": "late", "title": "Dev", "company": "B", "city": "Pune",
+         "experience": "Fresher", "posted_on": "2026-01-02T23:00:00-05:00", "url": "u2"},
+    ]
+    assert ids(search(jobs)) == ["late", "early"]
+
+
+def test_search_returns_independent_copies():
+    result = search(JOBS, city="Pune")
+    result[0]["city"] = "Mutated"
+    assert all(job["city"] != "Mutated" for job in JOBS)
