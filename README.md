@@ -4,6 +4,8 @@ A small Python backend for a fictional fresher job feed. It cleans 325 job
 listings in `data/jobs.json`, filters for fresher-friendly roles, removes
 duplicates, and exposes the result through a read-only FastAPI endpoint.
 
+The verbatim AI prompt used for this task is included in [`AI_PROMPT.md`](AI_PROMPT.md).
+
 ## Requirements
 
 - Python 3.12
