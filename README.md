@@ -81,5 +81,6 @@ Public record of the work, commands actually run, screenshots and honest limits:
 - [`docs/RAW_WORK.md`](docs/RAW_WORK.md) — raw work log (Markdown).
 - [`docs/RAW_WORK.docx`](docs/RAW_WORK.docx) — the same record as a Word document with embedded screenshots.
 - [`docs/screenshots/`](docs/screenshots/) — Swagger UI and `/jobs` response screenshots.
+- [`docs/PUBLIC_VS_PRIVATE.md`](docs/PUBLIC_VS_PRIVATE.md) — what should be public and what must never be pushed.
 
 No video walkthrough was uploaded; this project was not deployed.
