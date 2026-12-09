@@ -74,13 +74,7 @@ and `q` to 100; longer values return `422`.
 - There is no pagination, authentication, database, or write API.
 - This is a local practice project and is **not deployed**.
 
-## Raw work and evidence
+## Screenshots
 
-Public record of the work, commands actually run, screenshots and honest limits:
-
-- [`docs/RAW_WORK.md`](docs/RAW_WORK.md) — raw work log (Markdown).
-- [`docs/RAW_WORK.docx`](docs/RAW_WORK.docx) — the same record as a Word document with embedded screenshots.
-- [`docs/screenshots/`](docs/screenshots/) — Swagger UI and `/jobs` response screenshots.
-- [`docs/PUBLIC_VS_PRIVATE.md`](docs/PUBLIC_VS_PRIVATE.md) — what should be public and what must never be pushed.
-
-No video walkthrough was uploaded; this project was not deployed.
+- [`docs/screenshots/swagger_ui.png`](docs/screenshots/swagger_ui.png) — Swagger UI at `/docs`.
+- [`docs/screenshots/jobs_response.png`](docs/screenshots/jobs_response.png) — `/jobs?city=Pune&q=analyst` response.
