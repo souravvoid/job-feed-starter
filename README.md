@@ -73,3 +73,13 @@ and `q` to 100; longer values return `422`.
 - `q` is a simple substring match on the title, with no ranking or fuzzy search.
 - There is no pagination, authentication, database, or write API.
 - This is a local practice project and is **not deployed**.
+
+## Raw work and evidence
+
+Public record of the work, commands actually run, screenshots and honest limits:
+
+- [`docs/RAW_WORK.md`](docs/RAW_WORK.md) — raw work log (Markdown).
+- [`docs/RAW_WORK.docx`](docs/RAW_WORK.docx) — the same record as a Word document with embedded screenshots.
+- [`docs/screenshots/`](docs/screenshots/) — Swagger UI and `/jobs` response screenshots.
+
+No video walkthrough was uploaded; this project was not deployed.
